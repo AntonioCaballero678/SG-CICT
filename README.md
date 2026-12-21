@@ -19,6 +19,12 @@ Aplicación en Python desarrollada para la práctica final de Ingeniería del So
 - `data/diagramas/`: Diagramas UML de diseño (Actividad, Paquetes/Componentes y Despliegue).
 - `docs/`: Documentación entregable (`Memoria_Tecnica_SG-CICT.pdf` y `Manual_de_Usuario_SG-CICT.pdf`).
 
+## Vídeo de demostración
+
+Puedes ver o descargar la demostración funcional de la aplicación y la ejecución de los tests aquí:
+
+- [Demo_SG-CICT.mp4](docs/Demo_SG-CICT)
+
 ## Cómo ejecutar la aplicación
 
 Desde la raíz del repositorio (`SG-CICT`):

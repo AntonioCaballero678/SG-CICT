@@ -105,3 +105,26 @@ class ServicioReservas:
             and reserva.fecha_inicio < fin
             and inicio < reserva.fecha_fin
         )
+
+    def supervisar_instrumentos(self, instrumentos, ahora: datetime, estado=None):
+        """Resumen del estado de cada instrumento (opcionalmente filtrado por estado)."""
+        resumen = []
+        for instr in instrumentos:
+            if estado is not None and instr.estado != estado:
+                continue
+            confirmadas = [
+                r
+                for r in self.reservas
+                if r.estado_reserva == "Confirmada"
+                and r.instrumento.id_instrumento == instr.id_instrumento
+            ]
+            resumen.append(
+                {
+                    "id_instrumento": instr.id_instrumento,
+                    "nombre": instr.nombre,
+                    "estado": instr.estado,
+                    "en_uso": any(r.fecha_inicio <= ahora < r.fecha_fin for r in confirmadas),
+                    "reservas_proximas": sum(1 for r in confirmadas if r.fecha_inicio > ahora),
+                }
+            )
+        return resumen
